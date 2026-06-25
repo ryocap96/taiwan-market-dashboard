@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>台股市場 Dashboard Pro</title>
+  <style>
+    :root{
+      --bg:#070b12; --panel:#0f1724; --panel2:#111d2e; --line:#26364d;
+      --text:#e7eefb; --muted:#8ea2bf; --green:#22c55e; --red:#ef4444;
+      --yellow:#f59e0b; --cyan:#38bdf8; --purple:#a78bfa;
+    }
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at top,#12213a,#060911 62%);color:var(--text);font-family:Arial,"Microsoft JhengHei",sans-serif}
+    .frame{width:100vw;height:56.25vw;max-height:100vh;max-width:177.78vh;margin:auto;padding:16px;display:grid;grid-template-rows:68px 100px 1fr 150px;gap:12px}
+    .top{display:grid;grid-template-columns:1.2fr .8fr .8fr .8fr;gap:12px}.card{background:linear-gradient(180deg,var(--panel),#0a101b);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 10px 30px #0006}.title{font-size:26px;font-weight:800;letter-spacing:.5px}.sub{color:var(--muted);font-size:13px;margin-top:6px}.metric{font-size:28px;font-weight:800}.up{color:var(--green)}.down{color:var(--red)}.warn{color:var(--yellow)}.cyan{color:var(--cyan)}
+    .scoreRow{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}.score{display:flex;align-items:center;justify-content:space-between}.dot{width:13px;height:13px;border-radius:50%;display:inline-block}.g{background:var(--green)}.y{background:var(--yellow)}.r{background:var(--red)}
+    .main{display:grid;grid-template-columns:1.35fr .8fr .8fr;gap:12px}.chart{height:100%;display:flex;flex-direction:column}.chartbox{flex:1;border:1px solid #203047;border-radius:12px;background:linear-gradient(180deg,#08111f,#070b12);position:relative;overflow:hidden}.grid{position:absolute;inset:0;background-image:linear-gradient(#ffffff10 1px,transparent 1px),linear-gradient(90deg,#ffffff10 1px,transparent 1px);background-size:100% 25%,12.5% 100%}.line{position:absolute;left:5%;right:5%;bottom:22%;height:54%;clip-path:polygon(0 78%,8% 70%,16% 64%,24% 58%,31% 61%,38% 47%,45% 42%,52% 35%,60% 39%,68% 28%,76% 22%,84% 18%,92% 8%,100% 14%);background:linear-gradient(90deg,var(--green),var(--cyan));opacity:.95}.bars{height:75px;display:flex;align-items:end;gap:4px;margin-top:10px}.bar{flex:1;border-radius:3px 3px 0 0;background:var(--green);opacity:.85}.bar:nth-child(3n){background:var(--red)}.bar:nth-child(5n){height:88%!important}.legend{display:flex;gap:14px;color:var(--muted);font-size:12px;margin-top:8px}.sectionTitle{font-weight:800;color:#d9e6fb;margin-bottom:10px}.table{width:100%;border-collapse:collapse;font-size:14px}.table td{padding:8px 0;border-bottom:1px solid #203047}.table td:last-child{text-align:right;font-weight:700}.pill{border:1px solid var(--line);border-radius:999px;padding:3px 9px;font-size:12px;color:var(--muted)}.gauge{height:12px;background:#172235;border-radius:999px;overflow:hidden}.gauge>div{height:100%;background:linear-gradient(90deg,var(--red),var(--yellow),var(--green));width:76%}.bottom{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}.note{font-size:14px;line-height:1.7;color:#c9d7ec}.big{font-size:42px;font-weight:900}.small{font-size:12px;color:var(--muted)}
+    @media(max-width:900px){.frame{width:100vw;height:auto;max-height:none;display:block}.top,.scoreRow,.main,.bottom{display:block}.card{margin:10px}}
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <div class="top">
+      <div class="card">
+        <div class="title">Taiwan Market Dashboard Pro</div>
+        <div class="sub">Bloomberg / TradingView Style · 16:9 · 每日 08:30 更新版</div>
+      </div>
+      <div class="card"><div class="sub">加權指數</div><div class="metric up">47,100.65</div><div class="small down">▼ 640.86 (-1.34%)</div></div>
+      <div class="card"><div class="sub">市場溫度</div><div class="big warn">76</div><div class="gauge"><div></div></div></div>
+      <div class="card"><div class="sub">更新時間</div><div class="metric cyan" id="now">2026/06/24 08:30</div><div class="small">Asia/Taipei</div></div>
+    </div>
+
+    <div class="scoreRow">
+      <div class="card score"><span>趨勢面</span><b><span class="dot g"></span> 多頭</b></div>
+      <div class="card score"><span>籌碼面</span><b><span class="dot y"></span> 警戒</b></div>
+      <div class="card score"><span>資金面</span><b><span class="dot y"></span> 中性</b></div>
+      <div class="card score"><span>情緒面</span><b><span class="dot y"></span> 偏熱</b></div>
+      <div class="card score"><span>基本面</span><b><span class="dot g"></span> 強</b></div>
+      <div class="card score"><span>風險面</span><b><span class="dot y"></span> 升高</b></div>
+    </div>
+
+    <div class="main">
+      <div class="card chart">
+        <div class="sectionTitle">加權指數 K 線趨勢區（示意）</div>
+        <div class="chartbox"><div class="grid"></div><div class="line"></div></div>
+        <div class="bars" id="bars"></div>
+        <div class="legend"><span>MA5 46,598</span><span>MA10 45,364</span><span>MA20 45,070</span><span>KD 86 / 79</span></div>
+      </div>
+
+      <div class="card">
+        <div class="sectionTitle">Smart Money 籌碼</div>
+        <table class="table">
+          <tr><td>外資現貨</td><td class="down">-385.9 億</td></tr>
+          <tr><td>台指期淨未平倉</td><td class="down">-76,502 口</td></tr>
+          <tr><td>P/C Ratio</td><td class="warn">99.0</td></tr>
+          <tr><td>投信</td><td><span class="pill">待更新</span></td></tr>
+          <tr><td>自營商</td><td><span class="pill">待更新</span></td></tr>
+          <tr><td>融資餘額</td><td><span class="pill">待更新</span></td></tr>
+        </table>
+        <p class="note">解讀：趨勢仍偏多，但外資期貨空單偏高，代表高檔避險與震盪風險增加。</p>
+      </div>
+
+      <div class="card">
+        <div class="sectionTitle">AI 產業 / 國際市場</div>
+        <table class="table">
+          <tr><td>TSMC ADR</td><td><span class="pill">待更新</span></td></tr>
+          <tr><td>NVIDIA</td><td><span class="pill">待更新</span></td></tr>
+          <tr><td>NASDAQ</td><td><span class="pill">待更新</span></td></tr>
+          <tr><td>SOX 半導體</td><td><span class="pill">待更新</span></td></tr>
+          <tr><td>美元兌台幣</td><td><span class="pill">待更新</span></td></tr>
+          <tr><td>美債殖利率</td><td><span class="pill">待更新</span></td></tr>
+        </table>
+        <p class="note">重點：AI 主線仍是台股核心，需同時觀察美股科技股與台幣資金流。</p>
+      </div>
+    </div>
+
+    <div class="bottom">
+      <div class="card"><div class="sectionTitle">今日結論</div><div class="note">🟡 偏多但提高警戒。價格趨勢仍強，但外資空單與高檔長黑K顯示追高風險上升。</div></div>
+      <div class="card"><div class="sectionTitle">今日三個觀察</div><div class="note">1. 47,000 是否守住<br>2. 外資空單是否續增<br>3. 台積電與AI權值股是否同步轉弱</div></div>
+      <div class="card"><div class="sectionTitle">操作矩陣</div><div class="note">續抱：🟢 強勢部位<br>加碼：🟡 等拉回<br>追高：🔴 不建議<br>停損：跌破20MA且外資空單續增</div></div>
+    </div>
+  </div>
+  <script>
+    const bars=document.getElementById('bars');
+    const hs=[42,51,47,62,58,70,66,55,81,72,88,79,94,84,76,91,68,83,97,90,74,86,95,89];
+    hs.forEach(h=>{const b=document.createElement('div');b.className='bar';b.style.height=h+'%';bars.appendChild(b)});
+  </script>
+</body>
+</html>
