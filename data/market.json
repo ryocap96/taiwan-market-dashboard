@@ -1,0 +1,11 @@
+{
+  "updated":"2026/06/24 08:30 Taipei",
+  "marketScore":78,
+  "twse":{"price":47100.65,"change":"▼ -640.86","changePct":"-1.34%"},
+  "signals":[{"name":"趨勢面","status":"多"},{"name":"籌碼面","status":"中性"},{"name":"資金面","status":"多"},{"name":"情緒面","status":"中性"},{"name":"基本面","status":"多"},{"name":"風險面","status":"中性"}],
+  "smartMoney":[{"name":"外資現貨","value":"-385.9億","color":"red"},{"name":"外資期貨淨口數","value":"-76,502","color":"yellow"},{"name":"P/C Ratio","value":"99.0","color":"yellow"},{"name":"投信","value":"待更新"},{"name":"自營商","value":"待更新"}],
+  "global":[{"name":"NASDAQ","value":"待更新"},{"name":"SOX","value":"待更新"},{"name":"NVIDIA","value":"待更新"},{"name":"TSMC ADR","value":"待更新"},{"name":"USD/TWD","value":"待更新"}],
+  "aiChain":[{"name":"台積電","value":"核心"},{"name":"鴻海 / 廣達 / 緯創","value":"伺服器"},{"name":"奇鋐 / 雙鴻","value":"散熱"},{"name":"台光電","value":"材料"}],
+  "focus":["加權指數仍在多頭排列，但高檔長黑後短線波動提高。","外資期貨淨空單偏高，需觀察是否繼續擴大。","AI供應鏈仍是主軸，但追高風險上升。"],
+  "advice":"偏多，但不追高；等待拉回與外資空單變化。"
+}
